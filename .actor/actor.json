@@ -1,1 +1,16 @@
-
+{
+    "actorSpecification": 1,
+    "name": "mx-impi-trademark-monitor",
+    "title": "Mexico Trademark Search API - IMPI Marcanet (MCP)",
+    "description": "Search Mexican trademarks (marcas) at IMPI Marcanet 2.0 by name, expediente (application number), registration number or owner (titular), with Nice class filter. Returns status, Nice classes, owner and filing / grant / expiration dates as flat JSON for AI agents. Pay per trademark record.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 1024,
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

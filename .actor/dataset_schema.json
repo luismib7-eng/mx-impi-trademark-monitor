@@ -1,0 +1,191 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "query": {
+                "type": "string",
+                "title": "Query",
+                "description": "Input query that produced this record."
+            },
+            "search_mode": {
+                "type": "string",
+                "title": "Search mode",
+                "description": "name | application_number | registration_number | owner."
+            },
+            "application_number": {
+                "type": "string",
+                "title": "Application number (expediente)",
+                "description": "IMPI expediente number."
+            },
+            "application_type": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Application type",
+                "description": "IMPI request type, e.g. REGISTRO DE MARCA, REGISTRO DE AVISO COMERCIAL."
+            },
+            "registration_number": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Registration number",
+                "description": "IMPI registration number (null if never granted)."
+            },
+            "trademark_name": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Trademark name",
+                "description": "Denominación as registered."
+            },
+            "mark_type": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Mark type",
+                "description": "NOMINATIVA, MIXTA, INNOMINADA, TRIDIMENSIONAL, ..."
+            },
+            "status": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Status (IMPI)",
+                "description": "Raw IMPI status: Concedido, En trámite, Terminado."
+            },
+            "status_normalized": {
+                "type": "string",
+                "title": "Status (normalized)",
+                "description": "granted | pending | ended | unknown."
+            },
+            "nice_class": {
+                "type": "array",
+                "items": {
+                    "type": "integer"
+                },
+                "title": "Nice classes",
+                "description": "Nice classes 1-45 covered by the file."
+            },
+            "owner_name": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Owner (titular)",
+                "description": "Current owner(s), '; ' separated."
+            },
+            "filing_date": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Filing date",
+                "description": "Fecha de presentación, ISO 8601 UTC-6."
+            },
+            "grant_date": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Grant date",
+                "description": "Fecha de registro / concesión, ISO 8601 UTC-6."
+            },
+            "expiration_date": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "title": "Expiration date",
+                "description": "Fecha de vigencia, ISO 8601 UTC-6."
+            },
+            "source_url": {
+                "type": "string",
+                "title": "Source URL",
+                "description": "Marcanet 2.0 search pre-filled with the expediente."
+            },
+            "checked_at": {
+                "type": "string",
+                "title": "Checked at",
+                "description": "When IMPI was queried, ISO 8601 UTC-6."
+            }
+        },
+        "required": [
+            "query",
+            "search_mode",
+            "application_number",
+            "application_type",
+            "registration_number",
+            "trademark_name",
+            "mark_type",
+            "status",
+            "status_normalized",
+            "nice_class",
+            "owner_name",
+            "filing_date",
+            "grant_date",
+            "expiration_date",
+            "source_url",
+            "checked_at"
+        ]
+    },
+    "views": {
+        "overview": {
+            "title": "Trademarks",
+            "transformation": {
+                "fields": [
+                    "query",
+                    "trademark_name",
+                    "application_number",
+                    "registration_number",
+                    "status",
+                    "nice_class",
+                    "owner_name",
+                    "filing_date",
+                    "grant_date",
+                    "expiration_date"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "trademark_name": {
+                        "label": "Trademark"
+                    },
+                    "application_number": {
+                        "label": "Expediente"
+                    },
+                    "registration_number": {
+                        "label": "Registro"
+                    },
+                    "status": {
+                        "label": "Status"
+                    },
+                    "nice_class": {
+                        "label": "Nice"
+                    },
+                    "owner_name": {
+                        "label": "Owner"
+                    },
+                    "filing_date": {
+                        "label": "Filed",
+                        "format": "date"
+                    },
+                    "grant_date": {
+                        "label": "Granted",
+                        "format": "date"
+                    },
+                    "expiration_date": {
+                        "label": "Expires",
+                        "format": "date"
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Mexico IMPI trademark records",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Trademark records (dataset items)",
+            "description": "Flat JSON items, one per IMPI expediente (trademark file) with name, status, Nice classes, owner and filing / grant / expiration dates in ISO 8601 UTC-6.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

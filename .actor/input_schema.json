@@ -1,0 +1,80 @@
+{
+    "title": "Mexico IMPI trademark search input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "searchMode": {
+            "title": "Search mode",
+            "type": "string",
+            "description": "What the queries contain. 'name' = trademark name / denominación (contains match, e.g. 'BIMBO' also finds 'BIMBOLLOS'); 'application_number' = IMPI expediente number (e.g. '1735902'; '1735902/2016' is accepted); 'registration_number' = IMPI registration number (número de registro, e.g. '1667002'); 'owner' = owner / titular name (company or person, contains match, e.g. 'GRUPO BIMBO').",
+            "editor": "select",
+            "enum": [
+                "name",
+                "application_number",
+                "registration_number",
+                "owner"
+            ],
+            "enumTitles": [
+                "Trademark name (denominación)",
+                "Application number (expediente)",
+                "Registration number (registro)",
+                "Owner (titular)"
+            ],
+            "default": "name"
+        },
+        "queries": {
+            "title": "Queries (trademarks, expedientes or owners)",
+            "type": "array",
+            "description": "List of values to look up in Mexico's IMPI trademark register (Marcanet 2.0), interpreted according to 'searchMode'. Text queries need at least 3 characters. Each query is searched separately and every record returned is tagged with its query.",
+            "editor": "stringList",
+            "prefill": [
+                "BIMBO"
+            ]
+        },
+        "niceClasses": {
+            "title": "Nice classes (Clasificación de Niza, 1-45)",
+            "type": "array",
+            "description": "Optional filter: return only trademarks covering ANY of these Nice Classification classes (1-45). Examples: 30 = bakery / coffee / confectionery, 9 = software / electronics, 25 = clothing, 35 = advertising / retail, 43 = restaurants. Empty = all classes.",
+            "editor": "json",
+            "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 45
+            },
+            "default": []
+        },
+        "maxResultsPerQuery": {
+            "title": "Max results per query",
+            "type": "integer",
+            "description": "Maximum trademark records returned for each query (= maximum billable 'trademark-lookup' events per query). Broad names such as 'SOL' can match thousands of IMPI files.",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 1000,
+            "default": 10
+        },
+        "exactMatch": {
+            "title": "Exact match only",
+            "type": "boolean",
+            "description": "For 'name' and 'owner' modes: keep only records whose trademark name / owner equals the query (case-, accent- and punctuation-insensitive), e.g. 'BIMBO' but not 'BIMBOLLOS'. Scans at most 1,000 IMPI rows per query. Number modes are always exact.",
+            "default": false
+        },
+        "fillMissingFilingDates": {
+            "title": "Fill missing filing dates",
+            "type": "boolean",
+            "description": "Old paper files often lack the filing date (fecha de presentación) in IMPI search results. When enabled, the Actor opens the expediente detail for those records only (1 extra request each, no extra charge).",
+            "default": true
+        },
+        "requestIntervalMs": {
+            "title": "Delay between requests (ms)",
+            "type": "integer",
+            "description": "Politeness rate limit towards IMPI servers: minimum milliseconds between two requests (500 = 2 req/s, 700 ≈ 1.4 req/s, 1000 = 1 req/s). Requests are sequential; failed requests are retried with exponential backoff.",
+            "editor": "number",
+            "minimum": 500,
+            "maximum": 5000,
+            "default": 700
+        }
+    },
+    "required": [
+        "queries"
+    ]
+}

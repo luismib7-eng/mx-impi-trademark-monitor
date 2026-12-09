@@ -127,3 +127,8 @@ All Actors in this suite run on lightweight HTTP (no browser overhead), return f
 | **[Mexico Government Tenders API (ComprasMX)](https://apify.com/mibaowlaw/mx-comprasmx-tenders-scraper)** | ComprasMX Open Data | Federal *licitaciones públicas*, CUCoP codes & deadlines | `$15.00 / 1,000` tenders |
 | **[Mexico Trademark Search API (IMPI)](https://apify.com/mibaowlaw/mx-impi-trademark-monitor)** | IMPI Marcanet 2.0 | Brand clearance, Nice class lookup & expiration tracking | `$20.00 / 1,000` records |
 | **[Mexico B2B Leads API (INEGI DENUE)](https://apify.com/mibaowlaw/mx-inegi-denue-prospector)** | INEGI DENUE (5M+ businesses) | B2B prospecting by SCIAN activity, state or GPS radius | `$3.00 / 1,000` leads |
+## Privacy, Security & Data Handling
+
+* **Zero external data transmission:** Your input RFCs and company names are **never** sent to third-party servers. The Actor downloads the official public SAT Art. 69-B CSV directly from `sat.gob.mx` and performs all matching locally in memory inside your isolated Apify container.
+* **No data retention by the developer:** Results are written exclusively to your private Apify Dataset. The Actor developer has zero access to your inputs, RFC lists, or execution outputs.
+* **Limited permissions:** Runs with Apify's `Limited permissions` mode (no access to other resources in your Apify account).

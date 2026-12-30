@@ -64,4 +64,4 @@ async def main() -> None:
             msg = f"Stopped at charge limit after {pushed} records."
         if errors:
             msg += f" Failed queries: {', '.join(errors)}."
-        await Actor.set_status_message(msg)
+        await Actor.set_status_message(msg, is_terminal=True)
